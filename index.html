@@ -3,221 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ludo Game</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; text-align: center; }
-        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #ccc; }
-        .logo { font-size: 24px; font-weight: bold; color: #333; }
-        #google-signin-btn { padding: 10px 20px; font-size: 16px; cursor: pointer; }
-        
-        #game-board {
-            width: 400px;
-            height: 400px;
-            margin: 20px auto;
-            border: 3px solid #333;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-        }
-        .player-base {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            font-weight: bold;
-            position: relative;
-        }
-        #p1 { background-color: #ffe6e6; }
-        #p2 { background-color: #e6f7ff; }
-        #p3 { background-color: #e6ffe6; }
-        #p4 { background-color: #ffffcc; }
+    <title>ডাউনলোড পেজ</title>
 
-        .tokens-area {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .token {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid #000;
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            color: #fff;
-            text-shadow: 1px 1px 1px #000;
+            height: 100vh;
+            background-color: #f7f7f7;
+            font-family: Arial, sans-serif;
         }
-        .token.p1 { background-color: red; }
-        .token.p2 { background-color: blue; }
-        .token.p3 { background-color: green; }
-        .token.p4 { background-color: yellow; color: #000; text-shadow: none; }
+        .download-btn {
+            display: inline-block;
+            background-color: #28a745;
+            color: #ffffff;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .download-btn:hover {
+            background-color: #218838;
+        }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">Ludo Logo</div>
-        <button id="google-signin-btn">Sign in with Google</button>
-    </header>
 
-    <div id="game-board">
-        <div class="player-base" id="p1" onclick="handleTurn(1)">
-            <span>Player 1</span>
-            <div class="tokens-area">
-                <div class="token p1" onclick="event.stopPropagation(); moveToken(1, 1)">1</div>
-                <div class="token p1" onclick="event.stopPropagation(); moveToken(1, 2)">2</div>
-                <div class="token p1" onclick="event.stopPropagation(); moveToken(1, 3)">3</div>
-                <div class="token p1" onclick="event.stopPropagation(); moveToken(1, 4)">4</div>
-            </div>
-        </div>
-        <div class="player-base" id="p2" onclick="handleTurn(2)">
-            <span>Player 2</span>
-            <div class="tokens-area">
-                <div class="token p2" onclick="event.stopPropagation(); moveToken(2, 1)">1</div>
-                <div class="token p2" onclick="event.stopPropagation(); moveToken(2, 2)">2</div>
-                <div class="token p2" onclick="event.stopPropagation(); moveToken(2, 3)">3</div>
-                <div class="token p2" onclick="event.stopPropagation(); moveToken(2, 4)">4</div>
-            </div>
-        </div>
-        <div class="player-base" id="p3" onclick="handleTurn(3)">
-            <span>Player 3</span>
-            <div class="tokens-area">
-                <div class="token p3" onclick="event.stopPropagation(); moveToken(3, 1)">1</div>
-                <div class="token p3" onclick="event.stopPropagation(); moveToken(3, 2)">2</div>
-                <div class="token p3" onclick="event.stopPropagation(); moveToken(3, 3)">3</div>
-                <div class="token p3" onclick="event.stopPropagation(); moveToken(3, 4)">4</div>
-            </div>
-        </div>
-        <div class="player-base" id="p4" onclick="handleTurn(4)">
-            <span>Player 4</span><div class="tokens-area">
-                <div class="token p4" onclick="event.stopPropagation(); moveToken(4, 1)">1</div>
-                <div class="token p4" onclick="event.stopPropagation(); moveToken(4, 2)">2</div>
-                <div class="token p4" onclick="event.stopPropagation(); moveToken(4, 3)">3</div>
-                <div class="token p4" onclick="event.stopPropagation(); moveToken(4, 4)">4</div>
-            </div>
-        </div>
-    </div>
+    <a href="YOUR_DOWNLOAD_LINK_HERE" class="download-btn">ডাউনলোড করুন</a>
 
-    <script>
-        const gameState = {
-            players: {
-                1: { score: [0, 0, 0, 0], consecutiveSixes: 0 },
-                2: { score: [0, 0, 0, 0], consecutiveSixes: 0 },
-                3: { score: [0, 0, 0, 0], consecutiveSixes: 0 },
-                4: { score: [0, 0, 0, 0], consecutiveSixes: 0 }
-            },
-            currentTurn: 1,
-            lastDice: 0
-        };
-
-        function handleTurn(playerId) {
-            if (playerId !== gameState.currentTurn) {
-                alert(`এটি প্লেয়ার ${gameState.currentTurn}-এর চাল।`);
-                return;
-            }
-
-            const diceValue = Math.floor(Math.random() * 6) + 1;
-            gameState.lastDice = diceValue;
-            alert(`প্লেয়ার ${playerId} চাল দিয়েছেন: ${diceValue}`);
-
-            const player = gameState.players[playerId];
-
-            if (diceValue === 6) {
-                player.consecutiveSixes++;
-                if (player.consecutiveSixes === 3) {
-                    alert(`পরপর তিনবার 6 ওঠার কারণে প্লেয়ার ${playerId}-এর চাল বাতিল!`);
-                    player.consecutiveSixes = 0;
-                    nextTurn();
-                    return;
-                }
-                alert(`6 উঠেছে! আপনি আবার চাল দেওয়ার সুযোগ পাবেন এবং গুটি ঘর থেকে বের করতে পারবেন।`);
-                // টোকেন ওপেন বা মুভ করার জন্য টোকেনে ক্লিক করতে হবে
-            } else {
-                player.consecutiveSixes = 0;
-                // যদি কোনো চাল দেওয়ার সুযোগ না থাকে তবে টার্ন পরিবর্তন
-                if (!canMoveAnyToken(playerId, diceValue)) {
-                    alert('কোনো বৈধ চাল নেই।');
-                    nextTurn();
-                }
-            }
-        }
-
-        function canMoveAnyToken(playerId, diceValue) {
-            return gameState.players[playerId].score.some(pos => pos > 0 || diceValue === 6);
-        }
-
-        function moveToken(playerId, tokenIndex) {
-            if (playerId !== gameState.currentTurn) {
-                alert(`এটি প্লেয়ার ${gameState.currentTurn}-এর চাল।`);
-                return;
-            }
-
-            const diceValue = gameState.lastDice;
-            if (diceValue === 0) {
-                alert('আগে চাল দিন (বোর্ডে ক্লিক করুন)।');
-                return;
-            }
-
-            let currentPos = gameState.players[playerId].score[tokenIndex - 1];
-
-            if (currentPos === 0) {
-                if (diceValue === 6) {
-                    gameState.players[playerId].score[tokenIndex - 1] = 1;
-                    alert(`টোকেন ${tokenIndex} ঘর থেকে বের হয়েছে!`);
-                    checkCapture(playerId, 1);
-                    nextTurn();
-                } else {
-                    alert('গুটি ঘর থেকে বের করতে 6 প্রয়োজন।');
-                }
-            } else {
-                if (currentPos + diceValue <= 56) { // ৫৬ হলো ফাইনাল ঘরের লক্ষ্য
-                    gameState.players[playerId].score[tokenIndex - 1] += diceValue;
-                    alert(`টোকেন ${tokenIndex} ముందుకు এগিয়েছে।`);
-                    checkCapture(playerId, gameState.players[playerId].score[tokenIndex - 1]);
-                    nextTurn();
-                } else {
-                    alert('নির্দিষ্ট চালের চেয়ে বেশি প্রয়োজন।');
-                }
-            }
-        }
-
-        function checkCapture(currentMovePlayerId, position) {
-            for (let id = 1; id <= 4; id++) {
-                if (id !== currentMovePlayerId) {
-                    for (let i = 0; i < 4; i++) {
-                        if (gameState.players[id].score[i] === position && position > 0 && position < 52) {
-                            alert(`প্লেয়ার ${currentMovePlayerId}-এর গুটি প্লেয়ার ${id}-এর গুটি কেটে দিয়েছে!`);
-                            gameState.players[id].score[i] = 0; // গুটি ঘরে ফেরত
-                        }
-                    }
-                }
-            }
-        }
-
-        function nextTurn() {
-            gameState.lastDice = 0;
-            gameState.currentTurn = (gameState.currentTurn % 4) + 1;
-        }
-
-        document.getElementById('google-signin-btn').addEventListener('click', function() {
-            alert('গুগল সাইন-ইন প্রক্রিয়া শুরু হচ্ছে...');
-        });
-    </script>
 </body>
 </html>
-
-
-
-    
-   
-
-﻿
-
-
-﻿
-﻿
-﻿
