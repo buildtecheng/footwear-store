@@ -4,20 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ludo Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; text-align: center; }
+        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #ccc; }
+        .logo { font-size: 24px; font-weight: bold; color: #333; }
+        #google-signin-btn { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        
+        #game-board {
+            width: 400px;
+            height: 400px;
+            margin: 20px auto;
+            border: 3px solid #333;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            background-color: #fff;
+        }
+        .player-base {
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .player-base img {
+            max-width: 80%;
+            max-height: 80%;
+            display: none;
+        }
+        .player-base span {
+            font-size: 18px;
+        }
+        #p1 { background-color: #ffe6e6; }
+        #p2 { background-color: #e6f7ff; }
+        #p3 { background-color: #e6ffe6; }
+        #p4 { background-color: #ffffcc; }
+    </style>
 </head>
 <body>
-    <header style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+    <header>
         <div class="logo">Ludo Logo</div>
         <button id="google-signin-btn">Sign in with Google</button>
     </header>
-</body><script>
-    // গেম বোর্ড এলিমেন্ট সিলেক্ট করা
-    const gameBoard = document.getElementById('game-board');
 
-    // বোর্ডে ক্লিক করলে কী হবে তা নির্ধারণ করা
-    gameBoard.addEventListener('click',—
+    <div id="game-board">
+        <div class="player-base" id="p1" onclick="showImage(this, 'PLAYER_1_IMAGE_URL')">
+            <span>Player 1</span>
+            <img src="" alt="Player 1">
+        </div>
+        <div class="player-base" id="p2" onclick="showImage(this, 'PLAYER_2_IMAGE_URL')">
+            <span>Player 2</span>
+            <img src="" alt="Player 2">
+        </div>
+        <div class="player-base" id="p3" onclick="showImage(this, 'PLAYER_3_IMAGE_URL')">
+            <span>Player 3</span>
+            <img src="" alt="Player 3">
+        </div>
+        <div class="player-base" id="p4" onclick="showImage(this, 'PLAYER_4_IMAGE_URL')">
+            <span>Player 4</span>
+            <img src="" alt="Player 4">
+        </div>
+    </div>
 
+    <script>
+        const gameBoard = document.getElementById('game-board');
+        gameBoard.addEventListener('click', function(event) {
+            // যদি প্লেয়ার বেসের বাইরে ক্লিক করা হয়
+            if (event.target === gameBoard) {
+                alert('লুডু বোর্ডে ক্লিক করা হয়েছে! পরবর্তী ধাপে এখানে লুডুর নিয়ম যোগ করা হবে।');
+            }
+        });
+
+        function showImage(element, imageUrl) {
+            const img = element.querySelector('img');
+            const span = element.querySelector('span');
+            img.src = imageUrl;
+            img.style.display = 'block';
+            if (span) span.style.display = 'none';
+        }
+
+        document.getElementById('google-signin-btn').addEventListener('click', function() {
+            alert('গুগল সাইন-ইন প্রক্রিয়া শুরু হচ্ছে...');
+        });
+    </script>
+</body>
 </html>
+
 
     
    
